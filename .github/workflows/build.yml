@@ -1,0 +1,29 @@
+name: Halo Android APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip'i aรง
+        run: |
+          mkdir -p android
+          unzip -oq halo-android.zip -d android
+          S=$(find android -name settings.gradle | head -1)
+          echo "Bulundu: $S"
+          echo "PROJECT=$(dirname "$S")" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Derle
+        run: gradle -p "$PROJECT" assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: halo-apk
+          path: ${{ env.PROJECT }}/app/build/outputs/apk/debug/app-debug.apk
