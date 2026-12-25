@@ -3,7 +3,7 @@
 <table>
   <tr>
     <td valign="middle">
-      <img src="logo.png" alt="Halo Logo" width="60" height="60" />
+      <img src="Logo.png" alt="Halo Logo" width="60" height="60" />
     </td>
     <td valign="middle">
       <h1>Halo</h1>
@@ -23,8 +23,7 @@
 
 ## ✨ Öne Çıkan Özellikler
 
-* **Ücretsiz ChatGPT Erişimi:** Ekstra abonelik gerektirmeden yapay zeka sohbet özelliklerini kullanın.
-* **Skydive Modu:** Hızlı yanıt süreleri ve kesintisiz kullanım için optimize edilmiş özel deneyim.
+* **Skydive:** Hızlı yanıt süreleri ve kesintisiz kullanım için optimize edilmiş özel deneyim.
 * **Çoklu Platform Desteği:** Hem Android telefonlarda hem de Windows bilgisayarlarda sorunsuz çalışır.
 * **Hafif ve Hızlı:** Düşük sistem gereksinimleri ile cihazınızı yormadan anında açılır.
 
