@@ -31,7 +31,7 @@ Cihazınıza uygun paketi aşağıdaki rozetlere tıklayarak doğrudan indirebil
 <div align="center">
 
 [![Android](https://img.shields.io/badge/Download-Android-3DDC84?logo=android&logoColor=white)](ANDROID_INDIRME_LINKI)
-[![Windows](https://img.shields.io/badge/Download-Windows-0078D6?logo=windows11&logoColor=white)](WINDOWS_INDIRME_LINKI)
+[![Windows](https://img.shields.io/badge/Download-Windows-0078D6?logo=windows11&logoColor=white)](https://github.com/ninjabitt/Halo/releases/tag/Version_3.0.0_Windows)
 
 </div>
 
