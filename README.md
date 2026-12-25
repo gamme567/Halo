@@ -1,8 +1,9 @@
 <div align="center">
 
-<gif src="Logo.gif" alt="Halo Logo" width="80" />
+<img src="Logo.gif" alt="Halo Logo" width="100" />
 
 # Halo
+
 
 **Android ve Windows için ücretsiz ChatGPT erişimi ve hızlandırılmış Skydive deneyimi sunan istemci.**
 
