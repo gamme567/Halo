@@ -7,7 +7,7 @@
 
 **Android ve Windows için ücretsiz ChatGPT erişimi ve hızlandırılmış Skydive deneyimi sunan istemci.**
 
-**                  **SPOİLER**🤫
+**                  **SPOİLER** 🤫
 
 ***HOHOHO!🎅*** **UYGULAMAMIZIN 4.0.0 SÜRÜMÜNDE YILBAŞI GÜNCELLEMESİ GELİYOR!**
 
