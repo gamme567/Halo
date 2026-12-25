@@ -1,4 +1,4 @@
-<div align="left">
+<div align="center">
 
 <img src="Logo.png" alt="Halo Logo" width="80" />
 
@@ -6,9 +6,9 @@
 
 **Android ve Windows için ücretsiz ChatGPT erişimi ve hızlandırılmış Skydive deneyimi sunan istemci.**
 
-[![Durum](https://shields.io)](https://img.shields.io/badge/any_text-you_like-blue)
-[![Platform](https://shields.io)]()
-[![Erişim](https://shields.io)]()
+![Halo Platform](https://shields.io)
+![Durum](https://shields.io)
+![Erişim](https://shields.io)
 [![Yıldız](https://shields.io)](https://github.com)
 [![Son Güncelleme](https://shields.io)](https://github.com)
 
@@ -28,8 +28,12 @@
 
 Cihazınıza uygun paketi aşağıdaki rozetlere tıklayarak doğrudan indirebilirsiniz:
 
+<div align="center">
+
 [![Android İndir](https://shields.io)](https://github.com)
 [![Windows İndir](https://shields.io)](https://github.com)
+
+</div>
 
 ### Kurulum Adımları
 1. **Android:** İnen `halo-android.zip` arşivini ayıklayın ve içindeki `.apk` dosyasını kurun.
