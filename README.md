@@ -31,7 +31,7 @@ Cihazınıza uygun paketi aşağıdaki rozetlere tıklayarak doğrudan indirebil
 <div align="center">
 
 [![Android](https://img.shields.io/badge/Download-Android-3DDC84?logo=android&logoColor=white)](ANDROID_INDIRME_LINKI)
-[![Windows İndir](https://shields.io)](https://github.com)
+[![Windows](https://img.shields.io/badge/Download-Windows-0078D6?logo=windows&logoColor=white)](WINDOWS_INDIRME_LINKI)
 
 </div>
 
