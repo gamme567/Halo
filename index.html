@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080c">
+<meta name="description" content="Halo, bilgisayarını anlayan ve senin için işlem yapan yapay zekâ masaüstü asistanı.">
+<title>Halo — Bilgisayarınla konuş.</title>
+<style>
+:root{
+  --bg:#07080c; --ink:#f6f2e8; --muted:#a7a396; --line:rgba(226,190,110,.16);
+  --gold:#e3bd69; --gold-hi:#fff0bf; --gold-lo:#9a7228;
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(227,189,105,.16), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 100% 60%, rgba(120,140,220,.08), transparent 70%),
+    var(--bg);
+  font:16px/1.65 "Inter","Open Sauce","Canva Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:0 auto;position:relative;z-index:1}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* ---------- nav ---------- */
+.nav{height:80px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Montserrat",Inter,sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.logo{width:34px;height:34px;border-radius:11px;display:block;object-fit:cover}
+.navlinks{display:flex;gap:30px;color:var(--muted);font-size:14px}
+.navlinks a{transition:color .25s}.navlinks a:hover{color:var(--gold-hi)}
+.navright{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid var(--line);transition:transform .25s,border-color .25s,background .25s,box-shadow .25s;cursor:pointer;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);border-color:rgba(227,189,105,.6)}
+.btn.primary{background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,#c99a46);color:#17110a;border-color:transparent;box-shadow:0 10px 30px rgba(227,189,105,.22)}
+.btn.primary:hover{box-shadow:0 14px 40px rgba(227,189,105,.36)}
+.btn.ghost{background:rgba(255,255,255,.03)}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:56px 0 80px}
+.mascot-stage{position:relative;width:200px;height:170px;margin:0 auto 6px}
+.mascot{position:absolute;left:50%;bottom:0;width:150px;height:96px;transform:translateX(-50%);border-radius:48px;background:linear-gradient(180deg,#1a1d26,#0b0d12);border:1px solid rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(0,0,0,.4) inset,0 30px 60px rgba(0,0,0,.6),0 0 60px rgba(227,189,105,.18);animation:bob 4.6s ease-in-out infinite}
+.eye{position:absolute;top:28px;width:16px;height:40px;border-radius:8px;background:#fff;transform:translate(var(--ex,0px),var(--ey,0px));transition:transform .12s ease-out}
+.eye.l{left:42px}.eye.r{left:92px}
+.hatwrap{position:absolute;left:20px;top:-96px;width:110px;height:110px;transform-origin:30% 95%;animation:hatsway 5s ease-in-out infinite;pointer-events:none}
+.hat{position:absolute;left:0;top:0;width:110px;height:110px;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-8px)}}
+@keyframes hatsway{0%,100%{transform:translateX(-50%) rotate(-7deg)}50%{transform:translateX(-50%) rotate(-4deg)}}
+.glow{position:absolute;left:50%;top:50%;width:360px;height:360px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(227,189,105,.22),transparent 62%);pointer-events:none;z-index:-1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--gold-hi);background:rgba(227,189,105,.06);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,h3{font-family:"Montserrat",Inter,sans-serif}
+h1{font-size:clamp(44px,7.4vw,92px);line-height:1;letter-spacing:-.045em;margin:26px auto 24px;max-width:960px;font-weight:700}
+.gradient{background:linear-gradient(100deg,#fff8e3 0%,var(--gold) 55%,#c99a46 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:640px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2vw,19px)}
+.hero-actions{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.subnote{color:#7d7a70;font-size:13px;margin-top:18px;letter-spacing:.02em}
+
+/* ---------- product frame ---------- */
+.product{margin:64px auto 0;max-width:1000px;padding:10px;border-radius:26px;border:1px solid rgba(227,189,105,.22);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01));box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4)}
+.product img{display:block;width:100%;height:auto;border-radius:18px}
+
+/* ---------- sections ---------- */
+section{padding:96px 0;background:transparent}
+.section-head{text-align:center;max-width:680px;margin:0 auto 52px}
+.kicker{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.section-head h2,.split h2,.cta h2{font-size:clamp(32px,4.8vw,54px);letter-spacing:-.04em;line-height:1.08;margin:14px 0 16px;font-weight:700}
+.section-head p,.split p,.cta p{color:var(--muted);margin:0}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.01));min-height:200px;transition:transform .35s,border-color .35s}
+.feature:hover{transform:translateY(-4px);border-color:rgba(227,189,105,.45)}
+.ico{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(227,189,105,.1);color:var(--gold-hi);font-size:19px;margin-bottom:20px;border:1px solid rgba(227,189,105,.18)}
+.feature h3{font-size:18px;margin:0 0 8px;letter-spacing:-.02em}
+.feature p{font-size:14px;color:var(--muted);margin:0}
+
+.screens-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.screen-card{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#0b0c10;transition:transform .35s,border-color .35s,box-shadow .35s}
+.screen-card:hover{transform:translateY(-4px);border-color:rgba(227,189,105,.5);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.screen-card img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.screen-card div{padding:16px 18px;display:flex;flex-direction:column;gap:3px}
+.screen-card strong{font-size:15px;font-family:"Montserrat",Inter,sans-serif}
+.screen-card span{font-size:13px;color:var(--muted)}
+.screen-wide{grid-column:1/-1}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split h2{margin-top:12px}
+.checks{list-style:none;padding:0;margin:26px 0 0}
+.checks li{margin:14px 0;color:#d8d3c6;font-size:15px;padding-left:28px;position:relative}
+.checks li:before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(227,189,105,.7)}
+.tray{border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));padding:34px;display:flex;justify-content:center;align-items:center}
+.tray img{width:min(100%,300px);height:auto;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+
+.safety{border:1px solid rgba(227,189,105,.25);background:linear-gradient(110deg,rgba(227,189,105,.07),rgba(255,255,255,.01));border-radius:24px;padding:36px;display:flex;gap:24px;align-items:flex-start}
+.safety .ico{flex:none;margin:0}
+.safety h3{margin:0 0 8px;font-size:20px}
+.safety p{margin:0;color:var(--muted);font-size:15px}
+
+.cta{text-align:center;padding:84px 28px;border:1px solid rgba(227,189,105,.3);border-radius:28px;background:radial-gradient(ellipse at 50% 0,rgba(227,189,105,.16),transparent 65%),rgba(255,255,255,.015)}
+.cta p{max-width:540px;margin:0 auto 30px}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:#7d7a70;font-size:13px;position:relative;z-index:1}
+.foot{display:flex;justify-content:space-between;gap:18px;align-items:center}
+
+@media(max-width:900px){
+  .navlinks{display:none}
+  .grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:36px}
+  section{padding:70px 0}
+}
+@media(max-width:600px){
+  .wrap{width:min(100% - 36px,var(--max))}
+  .nav{height:68px}
+  .navright .ghost{display:none}
+  .grid,.screens-grid{grid-template-columns:1fr}
+  .screen-wide{grid-column:auto}
+  .hero-actions .btn{width:100%}
+  .foot{align-items:flex-start;flex-direction:column}
+  .safety{padding:24px;flex-direction:column}
+  .cta{padding:56px 22px}
+  .product{padding:6px;border-radius:18px}
+  .product img{border-radius:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.6;z-index:0;pointer-events:none;animation:drift 24s ease-in-out infinite alternate}
+.b1{width:560px;height:560px;left:-140px;top:8%;background:radial-gradient(circle,#e3bd69,#8a6420 70%)}
+.b2{width:520px;height:520px;right:-160px;top:36%;background:radial-gradient(circle,#4c63c9,#1b2350 70%);animation-duration:30s}
+.b3{width:460px;height:460px;left:38%;bottom:-180px;background:radial-gradient(circle,#c98b5a,#5a2e17 70%);animation-duration:28s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(90px,-70px) scale(1.12)}}
+body{background:#05060a}
+.feature,.screen-card,.tray,.safety,.cta,.product,.checks-glass{
+  background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 60%,rgba(255,255,255,.06));
+  backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 28px 70px rgba(0,0,0,.4);
+}
+.btn.ghost{background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(255,255,255,.2)}
+.nav{backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);background:rgba(255,255,255,.03)}
+.eyebrow{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* snow cap */
+.cap{position:absolute;left:20px;top:-12px;width:110px;height:24px;transform-origin:50% 100%;animation:capgrow 1.6s cubic-bezier(.2,.8,.2,1) .3s both;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.cap svg{display:block;width:100%;height:100%}
+@keyframes capgrow{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+/* gold sparkles on the hat */
+.spark{position:absolute;width:9px;height:9px;background:linear-gradient(135deg,#fff6d6,#e3bd69 60%,#9a7228);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{transform:scale(.2);opacity:0}50%{transform:scale(1.15);opacity:1}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="wrap nav">
+  <a class="brand" href="#"><img class="logo" src="_assets/MAHewbC9EZM/1?w=256" alt="Halo logosu" width="34" height="34"> halo</a>
+  <nav class="navlinks"><a href="#features">Özellikler</a><a href="#interface">Arayüz</a><a href="#how">Nasıl çalışır?</a><a href="#safety">Güvenlik</a></nav>
+  <div class="navright"><a class="btn ghost" href="#features">Keşfet</a><a class="btn primary" href="#download">Halo'yu incele <span>↗</span></a></div>
+</header>
+
+<main>
+  <section class="hero wrap" style="padding-bottom:70px">
+    <div class="mascot-stage" id="stage">
+      <div class="glow"></div>
+      <div class="mascot" id="mascot">
+        <div class="hatwrap"><svg class="hat" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff5a5a"/>
+            <stop offset=".6" stop-color="#d31f2a"/>
+            <stop offset="1" stop-color="#7d0d16"/>
+          </linearGradient>
+        </defs>
+        <path d="M10 94 C 18 62, 42 34, 78 16 C 66 42, 62 70, 102 92 Z" fill="url(#red)"/>
+        <path d="M78 16 C 98 10, 104 34, 98 56" fill="none" stroke="url(#red)" stroke-width="14" stroke-linecap="round"/>
+        <path d="M30 80 C 42 58, 56 42, 70 30" fill="none" stroke="#ffd0d0" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="98" cy="60" r="9" fill="#ffffff"/>
+        <rect x="4" y="88" width="112" height="22" rx="11" fill="#ffffff"/>
+        <rect x="4" y="88" width="112" height="22" rx="11" fill="none" stroke="#dcdcdc" stroke-width="1.2"/>
+      </svg>
+      <span class="spark" style="left:54px;top:4px;animation-delay:0s"></span>
+      <span class="spark" style="left:112px;top:14px;animation-delay:.6s"></span>
+      <span class="spark" style="left:84px;top:34px;animation-delay:1.2s"></span>
+      <span class="spark" style="left:132px;top:58px;animation-delay:1.8s"></span>
+      <span class="spark" style="left:40px;top:40px;animation-delay:2.4s"></span></div><span class="cap"><svg viewBox="0 0 110 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 C0 6 10 4 20 6 C30 -2 44 -3 56 2 C68 -3 84 -2 94 5 C103 3 110 7 110 14 C110 19 106 21 100 21 L10 21 C4 21 0 19 0 14 Z" fill="#ffffff"/></svg></span><span class="eye l"></span><span class="eye r"></span>
+      </div>
+      
+    </div>
+
+    <span class="eyebrow">Masaüstü yapay zekâ asistanı</span>
+    <h1>Bilgisayarınla konuş.<br><span class="gradient">Gerisini Halo halletsin.</span></h1>
+    <p class="lead">Halo, ekranını anlayan ve komutlarını gerçek işlemlere dönüştüren masaüstü asistanın. Söyle, görsün, yapsın.</p>
+    <div class="hero-actions"><a class="btn primary" href="#download">Halo'yu keşfet <span>→</span></a><a class="btn ghost" href="#how">Nasıl çalıştığını gör</a></div>
+    <div class="subnote">Sesli komutlar · Ekran analizi · Windows otomasyonu</div>
+
+    <div class="product reveal">
+      <img src="_assets/MAHewWjt1SI/1?w=1600" alt="Halo ana sayfa ekranı" width="1016" height="654">
+    </div>
+  </section>
+
+  <section id="features" class="wrap">
+    <div class="section-head reveal"><div class="kicker">Yetenekleri</div><h2>Sadece cevap vermez.<br>İşini de yapar.</h2><p>Halo, yapay zekâ destekli kararları masaüstü işlemleriyle birleştirir.</p></div>
+    <div class="grid">
+      <article class="feature reveal"><div class="ico">◉</div><h3>Sesli kontrol</h3><p>Komutlarını sesinle ver. Halo konuşmanı algılayıp isteğini işleme dönüştürür.</p></article>
+      <article class="feature reveal"><div class="ico">▣</div><h3>Ekranı anlar</h3><p>Ekran görüntüsünü analiz ederek açık pencereleri ve arayüzleri bağlam içinde değerlendirir.</p></article>
+      <article class="feature reveal"><div class="ico">⌖</div><h3>Fare ve klavye</h3><p>Arayüzlerde tıklama, yazma ve klavye kısayolları gibi işlemleri gerçekleştirebilir.</p></article>
+      <article class="feature reveal"><div class="ico">▤</div><h3>Dosya yönetimi</h3><p>Dosyaları ve klasörleri listeleme, taşıma, kopyalama ve yeniden adlandırma işlemleri.</p></article>
+      <article class="feature reveal"><div class="ico">▶</div><h3>Medya araçları</h3><p>FFmpeg tabanlı video ve ses dönüştürme, kesme, birleştirme ve sıkıştırma araçları.</p></article>
+      <article class="feature reveal"><div class="ico">◷</div><h3>Görev otomasyonu</h3><p>Hızlı komutlar, zamanlanmış görevler ve tekrarlanan işlemler için makro yaklaşımı.</p></article>
+    </div>
+  </section>
+
+  <section id="interface" class="wrap">
+    <div class="section-head reveal"><div class="kicker">Halo deneyimi</div><h2>Her şey kontrol altında.<br><span class="gradient">Tek bir masaüstünde.</span></h2><p>Görevlerini yönet, kısayollarını düzenle ve çalışma şeklini kişiselleştir.</p></div>
+    <div class="screens-grid">
+      <article class="screen-card screen-wide reveal"><img src="_assets/MAHewWjt1SI/1?w=1600" alt="Halo ana sayfa ekranı" loading="lazy"><div><strong>Ana sayfa</strong><span>Görev geçmişi ve hızlı durum özeti</span></div></article>
+      <article class="screen-card reveal"><img src="_assets/MAHewadnWcw/1?w=1600" alt="Halo istatistik ekranı" loading="lazy"><div><strong>İstatistik</strong><span>Görevlerini ve kullanımını takip et</span></div></article>
+      <article class="screen-card reveal"><img src="_assets/MAHewSkwmz8/1?w=1600" alt="Halo hızlı komutlar ekranı" loading="lazy"><div><strong>Hızlı komutlar</strong><span>Sık kullandığın işlemlere tek tıkla ulaş</span></div></article>
+      <article class="screen-card reveal"><img src="_assets/MAHewax6r8Q/1?w=1600" alt="Halo zamanlama ekranı" loading="lazy"><div><strong>Zamanlama</strong><span>Tekrarlanan görevlerini planla</span></div></article>
+      <article class="screen-card reveal"><img src="_assets/MAHewWoaY_0/1?w=1600" alt="Halo ayarlar ekranı" loading="lazy"><div><strong>Ayarlar</strong><span>Model ve uygulama tercihlerini yönet</span></div></article>
+      <article class="screen-card reveal"><img src="_assets/MAHeweh5MTI/1?w=1600" alt="Halo tasarım ekranı" loading="lazy"><div><strong>Tasarım</strong><span>Kapsül stilini ve vurgu rengini seç</span></div></article>
+      <article class="screen-card reveal"><img src="_assets/MAHewWrPeXQ/1?w=1600" alt="Halo makrolar ekranı" loading="lazy"><div><strong>Makrolar</strong><span>Sorunsuz biten görevleri kaydet, tekrar çalıştır</span></div></article>
+      <article class="screen-card reveal"><img src="_assets/MAHewWnY9QU/1?w=1600" alt="Halo imleç ekranı" loading="lazy"><div><strong>İmleç</strong><span>Ekranda gezen imlecin görünümünü özelleştir</span></div></article>
+      <article class="screen-card screen-wide reveal"><img src="_assets/MAHewUN5-e4/1?w=1600" alt="Halo güvenlik ekranı" loading="lazy"><div><strong>Güvenlik</strong><span>Banka ve ödeme pencerelerinde çalışmayı durdur</span></div></article>
+    </div>
+  </section>
+
+  <section id="how" class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <div class="kicker">Nasıl çalışır?</div>
+        <h2>İsteğini anlar.<br><span class="gradient">Adımları uygular.</span></h2>
+        <p>Halo, yapay zekâ analizini masaüstü kontrolüyle bir araya getirir. Ekranını değerlendirir, uygun işlemi seçer ve görev boyunca yeni durumu tekrar kontrol eder.</p>
+        <ul class="checks">
+          <li>Komutunu yaz veya sesli olarak ilet.</li>
+          <li>Halo ekranınla ilgili bağlamı analiz etsin.</li>
+          <li>İşlemleri gerçekleştirirken sonucu kontrol etsin.</li>
+        </ul>
+      </div>
+      <div class="tray reveal">
+        <img src="_assets/MAHewRC7rms/1?w=800" alt="Halo sistem tepsisi menüsü" loading="lazy" width="309" height="315">
+      </div>
+    </div>
+  </section>
+
+  <section id="safety" class="wrap">
+    <div class="safety reveal"><div class="ico">◈</div><div><h3>Kontrol sende kalmalı.</h3><p>Halo ekran görüntülerini yapay zekâ servisine gönderebilir ve bilgisayarında gerçek işlemler yapabilir. Hassas bilgilerin bulunduğu ekranlarda dikkatli ol; silme veya sistem değişikliği gibi önemli işlemleri onaylamadan önce kontrol et. API anahtarı ve servis kullanımı kendi sağlayıcı koşullarına tabidir.</p></div></div>
+  </section>
+
+  <section id="download" class="wrap">
+    <div class="cta reveal"><div class="kicker">Halo'yu tanı</div><h2>Masaüstüne yeni bir<br><span class="gradient">yardımcı geliyor.</span></h2><p>Halo'nun özelliklerini keşfet ve kendi Windows iş akışlarında neler yapabileceğini incele.</p><a class="btn primary" href="https://github.com/gamme567/Halo" target="_blank" rel="noopener">GitHub deposunu görüntüle ↗</a></div>
+  </section>
+</main>
+
+<footer style="position:relative;z-index:1"><div class="wrap foot"><a class="brand" href="#"><img class="logo" src="_assets/MAHewbC9EZM/1?w=256" alt="Halo logosu" width="34" height="34"> halo</a><span>© 2026 Halo. Bağımsız ürün tanıtım sayfası.</span><span>Bu sayfa resmi Halo sitesi değildir.</span></div></footer>
+
+<script>
+(function(){
+  // Eyes follow the pointer
+  var mascot=document.getElementById('mascot');
+  var eyes=mascot.querySelectorAll('.eye');
+  var target={x:0,y:0}, cur={x:0,y:0};
+  function aim(px,py){
+    var r=mascot.getBoundingClientRect();
+    var cx=r.left+r.width/2, cy=r.top+r.height/2;
+    var dx=px-cx, dy=py-cy, d=Math.hypot(dx,dy)||1;
+    var k=Math.min(d/400,1);
+    target.x=dx/d*7*k; target.y=dy/d*5*k;
+  }
+  window.addEventListener('pointermove',function(e){aim(e.clientX,e.clientY);},{passive:true});
+  (function loop(){
+    cur.x+=(target.x-cur.x)*.15; cur.y+=(target.y-cur.y)*.15;
+    eyes.forEach(function(el){el.style.setProperty('--ex',cur.x.toFixed(2)+'px');el.style.setProperty('--ey',cur.y.toFixed(2)+'px');});
+    requestAnimationFrame(loop);
+  })();
+
+  // Reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+
+  // Snow
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=document.getElementById('snow'), ctx=c.getContext('2d'), W=0,H=0,dpr=Math.min(devicePixelRatio||1,2), flakes=[];
+  function size(){
+    W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(340,W*H/4200));
+    flakes=[];
+    for(var i=0;i<n;i++) flakes.push(make(true));
+  }
+  function make(anywhere){
+    var r=Math.random()*2.6+.6;
+    return {x:Math.random()*W,y:anywhere?Math.random()*H:-10,r:r,vy:.35+r*.28+Math.random()*.25,ph:Math.random()*Math.PI*2,sw:.25+Math.random()*.5,a:.35+Math.random()*.55};
+  }
+  var t=0;
+  function frame(){
+    t+=.01;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      f.y+=f.vy; f.x+=Math.sin(t+f.ph)*f.sw*.6;
+      if(f.y>H+10||f.x<-20||f.x>W+20){flakes[i]=make(false);continue;}
+      ctx.beginPath();
+      ctx.shadowColor='rgba(255,255,255,.9)';ctx.shadowBlur=f.r*3;
+      ctx.fillStyle='rgba(255,255,255,'+f.a+')';
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize',size);
+  size(); frame();
+})();
+</script>
+</body>
+</html>
+<style>@keyframes hatsway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1.5deg)}}</style>
