@@ -6,7 +6,7 @@
 
 **Android ve Windows için ücretsiz ChatGPT erişimi ve hızlandırılmış Skydive deneyimi sunan istemci.**
 
-[![Durum](https://shields.io)]()
+[![Durum](https://shields.io)](https://img.shields.io/badge/any_text-you_like-blue)
 [![Platform](https://shields.io)]()
 [![Erişim](https://shields.io)]()
 [![Yıldız](https://shields.io)](https://github.com)
