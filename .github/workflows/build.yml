@@ -1,27 +1,29 @@
-name: Halo Windows
+name: Halo Android APK
 on:
   push:
   workflow_dispatch:
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Zip'i aç
-        shell: pwsh
-        run: Expand-Archive -Path halo-windows.zip -DestinationPath windows -Force
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Kur ve derle
-        shell: pwsh
-        working-directory: windows
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: |
-          npm install
-          npx electron-builder --win zip --x64
+          mkdir -p android
+          unzip -oq halo-android.zip -d android
+          S=$(find android -name settings.gradle | head -1)
+          echo "Bulundu: $S"
+          echo "PROJECT=$(dirname "$S")" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Derle
+        run: gradle -p "$PROJECT" assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: halo-windows
-          path: windows/dist/*.zip
+          name: halo-apk
+          path: ${{ env.PROJECT }}/app/build/outputs/apk/debug/app-debug.apk
