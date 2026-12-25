@@ -4,7 +4,7 @@
 
 # Halo
 
-![Sürüm](https://img.shields.io/badge/release-3.0.0-orange?labelColor=grey)
+![Sürüm](https://img.shields.io/badge/Sürüm-3.0.0-orange?labelColor=grey)
 
 **Android ve Windows için ücretsiz ChatGPT erişimi ve hızlandırılmış Skydive deneyimi sunan istemci.**
 
