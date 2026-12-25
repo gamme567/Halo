@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Logo.png" alt="Halo Logo" width="80" />
+<gif src="Logo.gif" alt="Halo Logo" width="80" />
 
 # Halo
 
