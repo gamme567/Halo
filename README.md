@@ -6,6 +6,8 @@
 
 ![Sürüm](https://img.shields.io/badge/Sürüm-3.0.0-orange?labelColor=grey)
 
+![Lisans](https://img.shields.io/badge/Lisans-MIT-yellow?labelColor=black)
+
 **Android ve Windows için ücretsiz ChatGPT erişimi ve hızlandırılmış Skydive deneyimi sunan istemci.**
 
 ^^>                **SPOİLER🤫**
