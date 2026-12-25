@@ -9,7 +9,7 @@
 
 ^^>                **SPOİLER🤫**
 
-$\textsf{\color{red}***HOHOHO!***}🎅 **UYGULAMAMIZIN 4.0.0 SÜRÜMÜNDE YILBAŞI GÜNCELLEMESİ GELİYOR!**
+***HOHOHO!*** 🎅 **UYGULAMAMIZIN 4.0.0 SÜRÜMÜNDE YILBAŞI GÜNCELLEMESİ GELİYOR!**
 
 </div>
 
