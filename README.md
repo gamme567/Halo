@@ -43,11 +43,9 @@ Cihazınıza uygun paketi aşağıdaki rozetlere tıklayarak doğrudan indirebil
 
 ## 📸 Arayüz Görselleri
 
-> <img width="1016" height="654" alt="Ekran görüntüsü 2026-12-25 193444" src="https://github.com/user-attachments/assets/100c7d5c-e11c-42eb-b8be-8d3afb8425aa" />
 > <img width="309" height="315" alt="Ekran görüntüsü 2026-12-25 193703" src="https://github.com/user-attachments/assets/0cca3363-a7a2-48e5-b67e-2923eec66017" />
 <img width="999" height="636" alt="Ekran görüntüsü 2026-12-25 193538" src="https://github.com/user-attachments/assets/0ea27c1d-e671-48e1-9060-98e580ba2a00" />
 <img width="1005" height="645" alt="Ekran görüntüsü 2026-12-25 193534" src="https://github.com/user-attachments/assets/aca01e7a-0ac9-4213-93d7-43e4c56e6df8" />
-<img width="1014" height="652" alt="Ekran görüntüsü 2026-12-25 193529" src="https://github.com/user-attachments/assets/e819c926-8eb3-4af2-9e30-e49eb7329fa7" />
 <img width="261" height="122" alt="Ekran görüntüsü 2026-12-25 193717" src="https://github.com/user-attachments/assets/c2ab9067-8175-436a-98af-f58add1f9cef" />
 <img width="1012" height="647" alt="Ekran görüntüsü 2026-12-25 193518" src="https://github.com/user-attachments/assets/ec267363-5223-4598-b998-3ba46c6f836f" />
 <img width="1016" height="651" alt="Ekran görüntüsü 2026-12-25 193505" src="https://github.com/user-attachments/assets/11877827-fbde-4daa-a1f0-5c8748a7f963" />
