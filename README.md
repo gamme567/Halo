@@ -42,15 +42,14 @@ Cihazınıza uygun paketi aşağıdaki rozetlere tıklayarak doğrudan indirebil
 ---
 
 ## 📸 Arayüz Görselleri
-
-> <img width="309" height="315" alt="Ekran görüntüsü 2026-12-25 193703" src="https://github.com/user-attachments/assets/0cca3363-a7a2-48e5-b67e-2923eec66017" />
-<img width="999" height="636" alt="Ekran görüntüsü 2026-12-25 193538" src="https://github.com/user-attachments/assets/0ea27c1d-e671-48e1-9060-98e580ba2a00" />
-<img width="1005" height="645" alt="Ekran görüntüsü 2026-12-25 193534" src="https://github.com/user-attachments/assets/aca01e7a-0ac9-4213-93d7-43e4c56e6df8" />
-<img width="261" height="122" alt="Ekran görüntüsü 2026-12-25 193717" src="https://github.com/user-attachments/assets/c2ab9067-8175-436a-98af-f58add1f9cef" />
-<img width="1012" height="647" alt="Ekran görüntüsü 2026-12-25 193518" src="https://github.com/user-attachments/assets/ec267363-5223-4598-b998-3ba46c6f836f" />
-<img width="1016" height="651" alt="Ekran görüntüsü 2026-12-25 193505" src="https://github.com/user-attachments/assets/11877827-fbde-4daa-a1f0-5c8748a7f963" />
-<img width="1014" height="650" alt="Ekran görüntüsü 2026-12-25 193457" src="https://github.com/user-attachments/assets/a8241e45-999c-4f72-b56c-c4fe5d92639e" />
-<img width="1015" height="656" alt="Ekran görüntüsü 2026-12-25 193450" src="https://github.com/user-attachments/assets/6155097f-bd38-4b98-8a93-cf624a4ce981" />
-<img width="1011" height="653" alt="Ekran görüntüsü 2026-12-25 193523" src="https://github.com/user-attachments/assets/237d0270-6e9e-4a84-b257-cf125605036b" />
-
-
+<img width="261" height="122" alt="Ekran görüntüsü 2026-12-25 193717" src="https://github.com/user-attachments/assets/4c7adb36-e0e8-413f-bd62-4a5cea0e3123" />
+<img width="309" height="315" alt="Ekran görüntüsü 2026-12-25 193703" src="https://github.com/user-attachments/assets/6e29b37e-e6cb-4e16-8fe4-41bd825923dd" />
+<img width="999" height="636" alt="Ekran görüntüsü 2026-12-25 193538" src="https://github.com/user-attachments/assets/df762486-c5ea-43ea-b242-97030b424181" />
+<img width="1005" height="645" alt="Ekran görüntüsü 2026-12-25 193534" src="https://github.com/user-attachments/assets/fcfc5d25-dbb4-4d19-89cc-d988160e654a" />
+<img width="1014" height="652" alt="Ekran görüntüsü 2026-12-25 193529" src="https://github.com/user-attachments/assets/c4871e5b-9550-4b49-b16a-569c6ca99c35" />
+<img width="1011" height="653" alt="Ekran görüntüsü 2026-12-25 193523" src="https://github.com/user-attachments/assets/ee2f17b9-e5ee-47ef-8978-1fead88d15e4" />
+<img width="1012" height="647" alt="Ekran görüntüsü 2026-12-25 193518" src="https://github.com/user-attachments/assets/2830be8a-10cb-4ab3-8187-a170650c5b67" />
+<img width="1016" height="651" alt="Ekran görüntüsü 2026-12-25 193505" src="https://github.com/user-attachments/assets/090de54c-d469-4ba6-890f-b904e94561cb" />
+<img width="1014" height="650" alt="Ekran görüntüsü 2026-12-25 193457" src="https://github.com/user-attachments/assets/ed7a789c-9f52-47e8-91d4-e538cbba9377" />
+<img width="1015" height="656" alt="Ekran görüntüsü 2026-12-25 193450" src="https://github.com/user-attachments/assets/4900af9b-6049-41f0-be9e-1bbd43492589" />
+<img width="1016" height="654" alt="Ekran görüntüsü 2026-12-25 193444" src="https://github.com/user-attachments/assets/d5cbe28c-0bb8-427a-b403-74b393b4a164" />
