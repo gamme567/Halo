@@ -13,7 +13,7 @@
 
 **Ücretsiz ChatGPT deneyimini ve Skydive özelliklerini mobil ve masaüstü cihazlarınıza getiren hafif, hızlı ve pratik istemci.**
 
- https://img.shields.io/badge/Halo-For-Android-Windows-blue
+ https://img.shields.io/badge/Halo-Android Windows-blue
 [![Durum](https://shields.io)]()
 [![Lisans](https://shields.io)]()
 
