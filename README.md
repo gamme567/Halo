@@ -7,11 +7,9 @@
 
 **Android ve Windows için ücretsiz ChatGPT erişimi ve hızlandırılmış Skydive deneyimi sunan istemci.**
 
-![Halo Platform](https://shields.io)
-![Durum](https://shields.io)
-![Erişim](https://shields.io)
-[![Yıldız](https://shields.io)](https://github.com)
-[![Son Güncelleme](https://shields.io)](https://github.com)
+**                  **SPOİLER**🤫
+
+***HOHOHO!🎅*** **UYGULAMAMIZIN 4.0.0 SÜRÜMÜNDE YILBAŞI GÜNCELLEMESİ GELİYOR!**
 
 </div>
 
