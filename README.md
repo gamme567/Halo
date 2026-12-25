@@ -17,8 +17,7 @@
 
 ## ✨ Neler Sunar?
 
-* **Ücretsiz Yapay Zeka Sohbeti:** Ekstra abonelik ödemeden ChatGPT özelliklerini kullanın.
-* **Skydive Modu:** Düşük gecikmeli ve kesintisiz yanıtlar için optimize edilmiş özel altyapı.
+* **Kullanım:** Düşük gecikmeli ve kesintisiz yanıtlar için optimize edilmiş özel altyapı.
 * **Hafif Tasarım:** Cihaz kaynaklarını tüketmeden hızlıca açılır ve arka planda yormaz.
 
 ---
